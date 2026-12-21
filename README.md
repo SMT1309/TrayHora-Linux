@@ -1,40 +1,82 @@
-# TrayHora 3.0.0 **Poás**
+<div align="center">
 
-Alarmas, reloj mundial, cronómetro y temporizador para Linux,
-hechos en Python con CustomTkinter. Antes se llamaba **AlarmaLinux**.
+<img src="TrayHora/assets/icono.png" width="120" alt="Logo de TrayHora">
 
-## Funciones
+# TrayHora 3.0.0 “Poás”
 
-- Alarmas con etiquetas y repetición por días
-- Posponer, con un máximo de 5 repeticiones
-- Reloj mundial, cronómetro y temporizadores
-- Sigue en segundo plano desde la bandeja del sistema
-- Atajos: `Super+A` apaga y `Super+R` pospone
-- Tema Poás y tono incorporados
-- Opción para despertar la PC con `rtcwake` (requiere administrador)
+**Alarmas, reloj mundial, cronómetro y temporizadores para Linux**
 
-## Instalación (Debian y derivadas)
+![Versión](https://img.shields.io/badge/versión-3.0.0-751022)
+![Python](https://img.shields.io/badge/Python-CustomTkinter-751022)
+![Licencia](https://img.shields.io/badge/licencia-GPLv3-751022)
 
-    sudo apt install python3-tk python3-venv
-    chmod +x TrayHorainstaller.sh
-    ./TrayHorainstaller.sh
+*Antes conocida como AlarmaLinux*
 
-## Ejecutar sin instalar
+</div>
 
-    python3 -m venv .venv
-    source .venv/bin/activate
-    pip install customtkinter pystray pillow
-    python3 TrayHora/main.py
+---
 
-## Desinstalar
+## ✨ Funciones
 
-    chmod +x uninstaller.sh
-    ./uninstaller.sh
+| | |
+|---|---|
+| ⏰ **Alarmas** | Días de repetición, nombre, sonido y reposición de 5 a 30 min (hasta 5 veces) |
+| 🌎 **Reloj mundial** | Hora, día y diferencia horaria por país |
+| ⏱️ **Cronómetro** | Con vueltas y pausa |
+| ⏳ **Temporizadores** | Varios a la vez, con nombre |
+| 🎨 **Temas** | Poás (rojo vino), otros incluidos y los tuyos; modo sistema, claro u oscuro |
+| 🔔 **Segundo plano** | Bandeja del sistema y ventanita que puedes mover |
 
-## Tus datos
+**Atajos:** `Super + A` apaga la alarma y `Super + R` la pospone.
 
-Se guardan en `~/.config/trayhora/`.
+## 📦 Instalación
 
-## Licencia
+Debian y derivadas:
 
-GPLv3. Ver el archivo `LICENSE`.
+```bash
+sudo apt install python3-tk python3-pip
+chmod +x TrayHorainstaller.sh
+./TrayHorainstaller.sh
+```
+
+> El instalador usa `pip --user --break-system-packages`.
+
+### Ejecutar sin instalar
+
+```bash
+python3 -m pip install --user --break-system-packages customtkinter pystray pillow pynput
+python3 TrayHora/main.py
+```
+
+### Desinstalar
+
+```bash
+./uninstaller.sh
+```
+
+## ⚙️ Notas
+
+- Tus datos se guardan en `~/.config/trayhora/`.
+- Con el equipo suspendido la alarma no suena, salvo que actives **rtcwake** (requiere permiso de administrador).
+
+## 🛠️ DevLog
+
+### 3.0.0 “Poás”
+- Nuevo nombre, logo y diseño redondeado con CustomTkinter
+- Temas, modo claro u oscuro y aviso de la próxima alarma
+- Repetición por días, sonido y reposición por alarma
+- Vueltas en el cronómetro, ventanita movible y rtcwake
+
+### 2.0.0
+- Rediseño con barra lateral
+
+### 1.0.0
+- Primera versión, con instalador y acceso en el menú
+
+## 👨‍💻 Desarrollador
+
+Hecho por **Santiago** ([smt1309](https://github.com/smt1309))
+
+## 📄 Licencia
+
+© 2026 Santiago (smt1309). [GPLv3](LICENSE) o una versión posterior.
